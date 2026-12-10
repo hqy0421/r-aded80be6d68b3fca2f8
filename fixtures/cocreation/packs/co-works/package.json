@@ -1,0 +1,29 @@
+{
+  "id": "co-works",
+  "title": "Co-created Works",
+  "edition": "Joint desk 1",
+  "materials": [
+    {
+      "id": "work-one",
+      "title": "Work One · Shared Courtyard",
+      "creator": "Shen Lan and Lu Ming",
+      "authors": [
+        { "id": "shen-lan", "name": "Shen Lan" },
+        { "id": "lu-ming", "name": "Lu Ming" }
+      ],
+      "type": "prose",
+      "file": "work-one.txt"
+    },
+    {
+      "id": "split-letter",
+      "title": "The Split Letter",
+      "creator": "Mei Qi and Han Yu",
+      "authors": [
+        { "id": "mei-qi", "name": "Mei Qi" },
+        { "id": "han-yu", "name": "Han Yu" }
+      ],
+      "type": "prose",
+      "file": "split-letter.txt"
+    }
+  ]
+}

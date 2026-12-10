@@ -2,6 +2,7 @@ import {
   checksum, day, digest, id, indexed, InputError, list, oneOf, readJson,
   readLocal, record, relativeName, stableOrder, string, unique
 } from './fields.mjs';
+import { instrumentRole, parseAuthorRefs } from './authors.mjs';
 import { CHANNELS, USES } from './recipe.mjs';
 
 function options(values, choices, name) {
@@ -14,6 +15,12 @@ async function documentRecord(root, row) {
   const key = id(row.id, 'document.id');
   const file = relativeName(row.file, key + '.file');
   const expected = checksum(row.sha256, key + '.sha256');
+  const role = instrumentRole(row.role, row.kind, row.type, row.purpose,
+    row.instrumentRole, row.documentRole);
+  const authorRefs = parseAuthorRefs(
+    row.authors ?? row.author ?? row.creators ?? row.creator ?? row.signatories ?? row.signedBy,
+    key + '.authors'
+  );
   let actual = null;
   let content = '';
   let original = null;
@@ -29,7 +36,7 @@ async function documentRecord(root, row) {
     else if (error.code === 'ERR_ENCODING_INVALID_ENCODED_DATA') problem = 'document-encoding';
     else throw error;
   }
-  return { id: key, file, expected, actual, content, original, problem };
+  return { id: key, file, expected, actual, content, original, problem, role, authorRefs };
 }
 
 function grantRecord(row) {
@@ -40,6 +47,11 @@ function grantRecord(row) {
   if (until < from) {
     throw new InputError(key, 'grant ends before its first day');
   }
+  const role = instrumentRole(row.role, row.kind, row.type, row.purpose, row.grantRole);
+  const authorRefs = parseAuthorRefs(
+    row.authors ?? row.author ?? row.creators ?? row.creator,
+    key + '.authors'
+  );
   return {
     id: key,
     material: id(row.material, key + '.material'),
@@ -49,7 +61,9 @@ function grantRecord(row) {
     channels: options(row.channels, CHANNELS, key + '.channels'),
     uses: options(row.uses, USES, key + '.uses'),
     from,
-    until
+    until,
+    role,
+    authorRefs
   };
 }
 

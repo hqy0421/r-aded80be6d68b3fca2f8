@@ -1,0 +1,11 @@
+{
+  "title": "Co-creation Desk",
+  "packages": [
+    "packs/co-works"
+  ],
+  "selection": {
+    "entry": "co-desk",
+    "channel": "public",
+    "date": "2026-12-08"
+  }
+}

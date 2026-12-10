@@ -1,0 +1,23 @@
+{
+  "title": "Co-creation Desk",
+  "entries": [
+    {
+      "id": "co-desk",
+      "title": "Co-creation desk",
+      "card": "co-desk"
+    }
+  ],
+  "cards": [
+    {
+      "id": "co-desk",
+      "title": "Works with several authors",
+      "paragraphs": [
+        "work-one",
+        "split-letter"
+      ],
+      "plates": [],
+      "inline": [],
+      "details": []
+    }
+  ]
+}

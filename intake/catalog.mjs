@@ -3,6 +3,7 @@ import {
   digest, id, indexed, InputError, list, lookup, oneOf, readJson,
   readLocal, record, relativeName, stableOrder, string, unique
 } from './fields.mjs';
+import { parseAuthorRefs } from './authors.mjs';
 
 export const MATERIAL_TYPES = ['prose', 'caption', 'illustration'];
 const fileTypes = {
@@ -30,11 +31,23 @@ async function openMaterial(root, pkg, input, unavailable) {
   if (!fileTypes[type].includes(path.posix.extname(name))) {
     throw new InputError(materialId, 'file extension disagrees with material type');
   }
+  const authorValue = input.authors ?? input.creators ?? input.coauthors ??
+    input['co-authors'] ?? input.coCreators ?? input.collaborators ?? input.author;
+  const authors = parseAuthorRefs(authorValue, materialId + '.authors');
+  let creator;
+  if (typeof input.creator === 'string' && input.creator.trim()) {
+    creator = string(input.creator, materialId + '.creator');
+  } else if (authors.length) {
+    creator = authors.map(author => author.name).join(' & ');
+  } else {
+    throw new InputError(materialId, 'supply creator or a list of authors');
+  }
   const source = pkg.directory + '/' + name;
   const metadata = {
     id: materialId,
     title: string(input.title, materialId + '.title'),
-    creator: string(input.creator, materialId + '.creator'),
+    creator,
+    authors,
     package: pkg.id,
     source,
     type,
@@ -87,6 +100,7 @@ export class Catalog {
       title: item.title,
       type: item.type,
       creator: item.creator,
+      authors: item.authors.map(author => ({ id: author.id, name: author.name, key: author.key })),
       package: item.package,
       edition: pkg.edition,
       source: item.source,

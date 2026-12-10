@@ -2,7 +2,9 @@ import path from 'node:path';
 import { lstat, mkdir, mkdtemp, rename, rm, writeFile } from 'node:fs/promises';
 import { digest, InputError, relativeName } from '../intake/fields.mjs';
 import { assessRequest } from '../rights/assess.mjs';
-import { folioText, makeFolio, noticeIndex, STUDIO } from '../rights/folio.mjs';
+import {
+  authorSignoffRecords, folioText, makeFolio, noticeIndex, signoffs, STUDIO
+} from '../rights/folio.mjs';
 import { SLIP, SLIP_FORMAT } from './issue.mjs';
 import { decodeTar } from './tar.mjs';
 
@@ -21,6 +23,7 @@ function readSlip(members) {
   }
   if (slip?.format !== SLIP_FORMAT ||
       !Array.isArray(slip.sources) || !Array.isArray(slip.certificates) ||
+      !Array.isArray(slip.authorRecords) ||
       !Array.isArray(slip.documents) || !Array.isArray(slip.contents)) {
     throw new InputError(SLIP, 'invalid consignment format');
   }
@@ -118,9 +121,12 @@ export async function inspectPacket(bytes, edition, catalog, registry, request) 
     expected.set('CREDITS.txt', { role: 'credits', sha256: digest(folioText(folio)) });
     compareMembers(slip, members, expected, problems);
     compareRecords(slip.sources, sources, 'file', 'source-record', problems);
-    compareRecords(
-      slip.certificates, report.materials.map(row => row.certificate),
+    compareRecords(slip.certificates, report.materials.map(row => row.certificate),
       'material', 'certificate-record', problems
+    );
+    compareRecords(
+      slip.authorRecords, authorSignoffRecords(report),
+      'id', 'author-record', problems
     );
     compareRecords(
       slip.documents, docs.map(({ bytes, ...row }) => row),
@@ -136,6 +142,7 @@ export async function inspectPacket(bytes, edition, catalog, registry, request) 
     packetDigest: digest(bytes),
     memberCount: members.size,
     totalBytes: bytes.length,
+    signoffs: signoffs(report),
     problems
   };
 }

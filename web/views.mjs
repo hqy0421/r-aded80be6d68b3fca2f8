@@ -22,7 +22,8 @@ const reasonLabel = {
   'document-missing': 'Instrument file is missing',
   'document-changed': 'Instrument differs from the registry',
   'document-empty': 'Instrument is empty',
-  'document-encoding': 'Instrument is unreadable'
+  'document-encoding': 'Instrument is unreadable',
+  'authorship-only': 'Instrument proves authorship only, not distribution'
 };
 
 export function reason(code) {
@@ -106,13 +107,34 @@ export function instruments(target, report, open) {
       ['Observed digest', item.actual ? node('code', item.actual) : 'Missing']
     ]));
     if (item.text) add(content, 'pre', item.text, 'instrument-text');
-    const rows = item.considered.map(row => [
-      action(row.material, () => open('materials', row.material)),
-      row.grant,
-      row.eligible ? badge('Eligible', 'good') : row.reasons.map(reason).join(', ')
-    ]);
-    content.append(table(['Material', 'Grant', 'Application'], rows));
+    const hasAuthors = item.considered.some(row => row.authors?.length);
+    const headings = hasAuthors ? ['Material', 'Grant', 'Authors', 'Application'] : ['Material', 'Grant', 'Application'];
+    const rows = item.considered.map(row => {
+      const application = row.eligible ? badge('Eligible', 'good') : row.reasons.map(reason).join(', ');
+      const base = [
+        action(row.material, () => open('materials', row.material)),
+        row.grant,
+        application
+      ];
+      if (hasAuthors) base.splice(2, 0, row.authors?.length ? row.authors.join(', ') : '—');
+      return base;
+    });
+    content.append(table(headings, rows));
   }
+}
+
+function signoffBlock(target, signoffs) {
+  if (!Array.isArray(signoffs) || !signoffs.length) return;
+  add(target, 'h4', 'Per-author sign-off');
+  const rows = signoffs.map(row => [
+    node('strong', row.authorName),
+    row.materialTitle ?? row.material,
+    row.confirmed ? badge('Confirmed', 'good') : badge('Not cleared', 'bad'),
+    row.grant ?? '—',
+    row.document ?? '—',
+    !row.confirmed && row.reasons?.length ? row.reasons.map(reason).join(', ') : '—'
+  ]);
+  target.append(table(['Author', 'Work', 'Sign-off', 'Credential grant', 'Instrument', 'Blocks'], rows));
 }
 
 export function receipt(target, result) {
@@ -127,10 +149,12 @@ export function receipt(target, result) {
       ['Archive size', sizeString(result.totalBytes)],
       ['Receipt', node('code', result.receipt)]
     ]));
+    signoffBlock(card, result.signoffs);
     return;
   }
   add(card, 'h4', 'Receipt held');
   card.append(ordinaryList(result.problems.map(
     item => item.subject + ' · ' + reason(item.detail) + ' (' + item.code + ')'
   )));
+  signoffBlock(card, result.signoffs);
 }

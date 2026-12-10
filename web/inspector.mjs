@@ -63,17 +63,45 @@ export function materialDetails(target, row, crossLink) {
   add(target, 'h3', row.descriptor?.title ?? row.material);
   const original = row.descriptor;
   if (original) {
+    const authorNames = original.authors?.length
+      ? original.authors.map(author => author.name).join(', ')
+      : original.creator;
     target.append(define([
       ['Material', row.material],
       ['Package', original.package + ' · ' + original.edition],
       ['Creator', original.creator],
+      ['Registered authors', authorNames],
       ['Original file', original.source],
       ['Original digest', node('code', original.sha256)],
       ['Uses in this entrance', row.uses.join(', ')]
     ]));
   }
-  if (row.certificate) grantDetails(target, row.certificate);
-  else if (row.reasons.length) {
+  const authors = row.authors ?? [];
+  if (authors.length > 1) {
+    add(target, 'h4', 'Authors and distribution credentials');
+    target.append(table(['Author', 'Status', 'Selected grant', 'Instrument', 'Blocking reasons'],
+      authors.map(author => [
+        node('strong', author.name),
+        author.allowed ? badge('Covered', 'good') : badge('Not covered', 'bad'),
+        author.grant ?? '—',
+        author.document ?? '—',
+        author.reasons.length ? author.reasons.map(code => reason(code)).join(', ') : '—'
+      ])));
+    for (const author of authors) {
+      if (author.checks?.length) {
+        add(target, 'h5', author.name + ' · instruments evaluated');
+        target.append(table(['Grant', 'Instrument', 'Result'], author.checks.map(item => [
+          item.id,
+          item.document,
+          item.reasons.length
+            ? item.reasons.map(issue => reason(issue.code)).join(', ')
+            : badge('Eligible', 'good')
+        ])));
+      }
+    }
+  } else if (row.certificate) {
+    grantDetails(target, row.certificate);
+  } else if (row.reasons.length) {
     add(target, 'h4', 'Permission held');
     target.append(ordinaryList(row.reasons.map(reason)));
   }
@@ -84,9 +112,10 @@ export function materialDetails(target, row, crossLink) {
   target.append(table(['Compiled file', 'Use', 'Original'], appearances));
   if (row.considered.length) {
     add(target, 'h4', 'Grants evaluated');
-    target.append(table(['Grant', 'Instrument', 'Result'], row.considered.map(item => [
+    target.append(table(['Grant', 'Instrument', 'Authors', 'Result'], row.considered.map(item => [
       item.id,
       item.document,
+      item.authorKeys?.length ? item.authorKeys.join(', ') : '—',
       item.reasons.length ? item.reasons.map(issue => reason(issue.code)).join(', ') : badge('Eligible', 'good')
     ])));
   }

@@ -1,0 +1,88 @@
+{
+  "documents": [
+    {
+      "id": "shared-work",
+      "file": "instruments/shared-work.txt",
+      "sha256": "aa2b9b7f4bf8378ca6b8ee5c8172dd0dd0f8866bb59553096b5a8f8929c1d327"
+    },
+    {
+      "id": "mei-identity",
+      "file": "instruments/mei-identity.txt",
+      "sha256": "2176490d6ff802fcc452d417ad6900a25c328ef4140428df20b9d9c6c8c1b23c",
+      "role": "authorship"
+    },
+    {
+      "id": "mei-consent",
+      "file": "instruments/mei-consent.txt",
+      "sha256": "a6e93149f14d5c928975391c8c351e0d1ccc854d9e543ca9d3e752649ba2394d",
+      "role": "distribution"
+    },
+    {
+      "id": "han-consent",
+      "file": "instruments/han-consent.txt",
+      "sha256": "95293dff01b6f603ed45109a2899dde390884e976d0bf0b7af4b0633f7c0d221"
+    }
+  ],
+  "grants": [
+    {
+      "id": "work-one-shen",
+      "material": "work-one",
+      "sourceDigest": "012e42a000584318476f19ce4e80abcc58f513d3580b90d7992f77b96e218512",
+      "document": "shared-work",
+      "author": "shen-lan",
+      "credit": "Work One by Shen Lan",
+      "channels": ["proof", "gallery", "public"],
+      "uses": ["embed"],
+      "from": "2026-01-01",
+      "until": "2026-12-31"
+    },
+    {
+      "id": "work-one-lu",
+      "material": "work-one",
+      "sourceDigest": "012e42a000584318476f19ce4e80abcc58f513d3580b90d7992f77b96e218512",
+      "document": "shared-work",
+      "author": "Lu Ming",
+      "credit": "Work One by Lu Ming",
+      "channels": ["proof", "gallery", "public"],
+      "uses": ["embed"],
+      "from": "2026-01-01",
+      "until": "2026-12-31"
+    },
+    {
+      "id": "split-mei-identity",
+      "material": "split-letter",
+      "sourceDigest": "84c6510499b236e5b4b098acfa0eb03016007d2d39a360cba8e1f1664e0e110d",
+      "document": "mei-identity",
+      "author": "mei-qi",
+      "credit": "The Split Letter · Mei Qi authorship record",
+      "channels": ["proof", "gallery", "public"],
+      "uses": ["embed"],
+      "from": "2026-01-01",
+      "until": "2026-12-31"
+    },
+    {
+      "id": "split-mei-consent",
+      "material": "split-letter",
+      "sourceDigest": "84c6510499b236e5b4b098acfa0eb03016007d2d39a360cba8e1f1664e0e110d",
+      "document": "mei-consent",
+      "author": "mei-qi",
+      "credit": "The Split Letter by Mei Qi",
+      "channels": ["proof", "gallery", "public"],
+      "uses": ["embed"],
+      "from": "2026-01-01",
+      "until": "2026-12-31"
+    },
+    {
+      "id": "split-han",
+      "material": "split-letter",
+      "sourceDigest": "84c6510499b236e5b4b098acfa0eb03016007d2d39a360cba8e1f1664e0e110d",
+      "document": "han-consent",
+      "author": "han-yu",
+      "credit": "The Split Letter by Han Yu",
+      "channels": ["proof", "gallery", "public"],
+      "uses": ["embed"],
+      "from": "2026-01-01",
+      "until": "2026-12-31"
+    }
+  ]
+}

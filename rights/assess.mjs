@@ -23,12 +23,24 @@ export function blockers(files, decisions) {
       for (const key of byFile.get(file).affectedEntries) entries.add(key);
     }
     for (const code of decision.reasons) {
-      failures.push({
+      const failure = {
         code,
         material: decision.material,
         files: involved,
         entries: [...entries].sort()
-      });
+      };
+      // Attribute a hold to the specific author(s) it blocks so the desk and
+      // the receipt can confirm completeness name by name.
+      const carriers = (decision.authors ?? [])
+        .filter(author => author.reasons.includes(code))
+        .map(author => ({ id: author.key, name: author.name }));
+      if (carriers.length === 1) {
+        failure.author = carriers[0].id;
+        failure.authorName = carriers[0].name;
+      } else if (carriers.length > 1) {
+        failure.authors = carriers;
+      }
+      failures.push(failure);
     }
   }
   return failures;

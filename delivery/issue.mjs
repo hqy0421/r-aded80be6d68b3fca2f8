@@ -1,6 +1,8 @@
 import { digest, InputError, stableOrder } from '../intake/fields.mjs';
 import { assessRequest } from '../rights/assess.mjs';
-import { folioText, makeFolio, noticeIndex, STUDIO } from '../rights/folio.mjs';
+import {
+  authorSignoffRecords, folioText, makeFolio, noticeIndex, STUDIO
+} from '../rights/folio.mjs';
 import { encodeTar } from './tar.mjs';
 
 export const SLIP = 'distribution.json';
@@ -49,12 +51,23 @@ export function packApproved(report, physical, registry) {
   const documents = noticeIndex(folio, registry.documents);
   for (const doc of documents) add(doc.file, doc.bytes, 'instrument');
   add('CREDITS.txt', Buffer.from(folioText(folio)), 'credits');
+  const authorRecords = authorSignoffRecords(report);
   const slip = {
     format: SLIP_FORMAT,
     build: report.buildId,
     selection: report.request,
     start: 'site/' + report.entryFile,
     certificates: report.materials.map(item => item.certificate),
+    authorRecords,
+    signoffs: authorRecords.map(row => ({
+      material: row.material,
+      materialTitle: row.materialTitle,
+      authorId: row.authorId,
+      authorName: row.authorName,
+      confirmed: true,
+      grant: row.grant,
+      document: row.document
+    })),
     sources,
     documents: documents.map(({ bytes, ...doc }) => doc),
     contents: contents.sort((a, b) => stableOrder(a.file, b.file))

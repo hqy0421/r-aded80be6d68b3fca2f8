@@ -52,21 +52,32 @@ export function groupFindings(report) {
 }
 
 export function instrumentCoverage(registry, report) {
+  const authorNames = new Map();
+  for (const decision of report.materials) {
+    authorNames.set(
+      decision.material,
+      new Map((decision.authors ?? []).map(author => [author.key, author.name]))
+    );
+  }
   const rows = [];
   for (const doc of registry.documents.values()) {
     const selected = [];
     const considered = [];
     for (const decision of report.materials) {
+      const names = authorNames.get(decision.material);
       const options = decision.considered.filter(option => option.document === doc.id);
       for (const option of options) {
         considered.push({
           material: decision.material,
           grant: option.id,
           eligible: option.reasons.length === 0,
-          reasons: option.reasons.map(reason => reason.code)
+          reasons: option.reasons.map(reason => reason.code),
+          authors: (option.authorKeys ?? []).map(key => names?.get(key) ?? key)
         });
       }
-      if (decision.certificate?.document === doc.id) selected.push(decision.material);
+      const creditedByDoc = decision.certificate?.document === doc.id ||
+        (decision.authors ?? []).some(author => author.credential?.document === doc.id);
+      if (creditedByDoc) selected.push(decision.material);
     }
     if (considered.length) {
       rows.push({
@@ -75,6 +86,7 @@ export function instrumentCoverage(registry, report) {
         expected: doc.expected,
         actual: doc.actual,
         problem: doc.problem,
+        role: doc.role ?? 'unspecified',
         text: doc.content,
         selected,
         considered

@@ -9,7 +9,8 @@ function emptyAction(failure) {
     files: new Set(),
     entries: new Set(),
     grants: new Set(),
-    documents: new Set()
+    documents: new Set(),
+    authors: new Set()
   };
 }
 
@@ -22,10 +23,22 @@ function collectAction(table, failure, report, materials) {
   }
   action.entries.add(report.request.entry);
   for (const file of failure.files) action.files.add(file);
-  for (const grant of materials.get(failure.material)?.considered ?? []) {
+  if (failure.authorName) action.authors.add(failure.authorName);
+  for (const author of failure.authors ?? []) action.authors.add(author.name);
+  const decision = materials.get(failure.material);
+  for (const grant of decision?.considered ?? []) {
     if (grant.reasons.some(reason => reason.code === failure.code)) {
       action.grants.add(grant.id);
       action.documents.add(grant.document);
+    }
+  }
+  for (const author of decision?.authors ?? []) {
+    for (const check of author.checks ?? []) {
+      if (check.reasons.some(reason => reason.code === failure.code)) {
+        action.grants.add(check.id);
+        action.documents.add(check.document);
+        action.authors.add(author.name);
+      }
     }
   }
 }
@@ -49,7 +62,8 @@ function orderedActions(table) {
     files: [...action.files].sort(stableOrder),
     entrances: [...action.entries].sort(stableOrder),
     grants: [...action.grants].sort(stableOrder),
-    documents: [...action.documents].sort(stableOrder)
+    documents: [...action.documents].sort(stableOrder),
+    authors: [...action.authors].sort(stableOrder)
   })).sort((a, b) => b.entrances.length - a.entrances.length ||
     stableOrder(a.code, b.code) ||
     stableOrder(a.material ?? a.files[0], b.material ?? b.files[0]));

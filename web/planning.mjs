@@ -23,6 +23,7 @@ function actionsTable(target, rows, openEntry) {
     add(issue, 'h4', reason(row.code));
     issue.append(define([
       ['Material or output', row.material ?? row.files.join(', ')],
+      ['Authors', row.authors?.join(', ') || '—'],
       ['Compiled files', row.files.join(', ')],
       ['Grants to review', row.grants.join(', ') || '—'],
       ['Instruments to review', row.documents.join(', ') || '—']
