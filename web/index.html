@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BundleRights · Distribution desk</title>
+  <link rel="stylesheet" href="/theme.css">
+  <script type="module" src="/app.mjs"></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/">
+      <span aria-hidden="true" class="brand-mark">BR</span>
+      <span>BundleRights</span>
+    </a>
+    <span id="edition-id" class="edition-id"></span>
+  </header>
+  <main class="workspace">
+    <div class="intro">
+      <h1 id="edition-title">Distribution desk</h1>
+      <p>Review the compiled exhibit and its permission to travel.</p>
+    </div>
+    <form id="selection" class="selection" aria-label="Distribution selection">
+      <label for="entry">Exhibit entrance
+        <select id="entry" name="entry" required disabled></select>
+      </label>
+      <label for="channel">Distribution channel
+        <select id="channel" name="channel" required disabled></select>
+      </label>
+      <label for="date">Effective date
+        <input type="date" id="date" name="date" required disabled>
+      </label>
+      <button id="run-audit" class="primary" type="submit" disabled>Audit selection</button>
+      <button id="run-plan" class="secondary" type="button" disabled>Review all entrances</button>
+    </form>
+    <div id="status" class="status" role="status">Reading the compiled collection…</div>
+    <div id="plan-status" class="status" role="status"></div>
+    <section id="planning" class="planning" aria-label="Distribution plan" hidden></section>
+    <section id="result" hidden aria-labelledby="decision-title">
+      <div class="summary">
+        <div>
+          <h2 id="decision-title"></h2>
+          <p id="decision-context"></p>
+        </div>
+        <div class="actions">
+          <a id="preview" class="secondary" target="_blank" rel="noopener">Studio preview</a>
+          <button id="issue" class="primary" type="button" disabled>Download distribution</button>
+        </div>
+      </div>
+      <div id="metrics" class="metrics"></div>
+      <div class="tabs" role="tablist" aria-label="Audit evidence">
+        <button type="button" role="tab" id="tab-findings" aria-controls="findings" aria-selected="true">Decision</button>
+        <button type="button" role="tab" id="tab-files" aria-controls="files" aria-selected="false" tabindex="-1">Compiled files</button>
+        <button type="button" role="tab" id="tab-materials" aria-controls="materials" aria-selected="false" tabindex="-1">Materials</button>
+        <button type="button" role="tab" id="tab-instruments" aria-controls="instruments" aria-selected="false" tabindex="-1">Instruments</button>
+        <button type="button" role="tab" id="tab-receipt" aria-controls="receipt" aria-selected="false" tabindex="-1">Receipt</button>
+      </div>
+      <section id="findings" class="panel" role="tabpanel" aria-labelledby="tab-findings" tabindex="0"></section>
+      <section id="files" class="panel split" role="tabpanel" aria-labelledby="tab-files" tabindex="0" hidden></section>
+      <section id="materials" class="panel split" role="tabpanel" aria-labelledby="tab-materials" tabindex="0" hidden></section>
+      <section id="instruments" class="panel" role="tabpanel" aria-labelledby="tab-instruments" tabindex="0" hidden></section>
+      <section id="receipt" class="panel" role="tabpanel" aria-labelledby="tab-receipt" tabindex="0" hidden>
+        <h3>Check a received packet</h3>
+        <p>Check the file against the current entrance, channel and effective date.</p>
+        <form id="receipt-form" class="receipt-form">
+          <label for="packet">Distribution archive
+            <input id="packet" type="file" name="packet" accept=".tar,application/x-tar" required>
+          </label>
+          <button class="secondary" id="check-packet" type="submit">Check receipt</button>
+        </form>
+        <div id="receipt-result" aria-live="polite"></div>
+      </section>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,121 @@
+{
+  "documents": [
+    {
+      "id": "field-plates",
+      "file": "instruments/field-plates.txt",
+      "sha256": "4f237ba5d49c1890a0b3143617f44471be4e9292808721ab1ea19c266be16ac8"
+    },
+    {
+      "id": "night-letter",
+      "file": "instruments/night-letter.txt",
+      "sha256": "e7519ce1ec29775e756a17432fa97639c33935273b2884b22d15ddb6af93969c"
+    },
+    {
+      "id": "studio-deposit",
+      "file": "instruments/studio-deposit.txt",
+      "sha256": "7c14f29312a4a3bfb06bdda64733a3b2a2ea572ddc9883c8cfab1f0d564bba58"
+    }
+  ],
+  "grants": [
+    {
+      "id": "welcome-2026",
+      "material": "welcome",
+      "sourceDigest": "de6889aa5aa986bcac651305a8f440471a73df6b4ac8113b10c1a880c5124f4e",
+      "document": "studio-deposit",
+      "credit": "Entrance Letter by Mira Wen",
+      "channels": [
+        "proof",
+        "gallery",
+        "public"
+      ],
+      "uses": [
+        "embed"
+      ],
+      "from": "2026-01-01",
+      "until": "2026-12-31"
+    },
+    {
+      "id": "reading-2026",
+      "material": "reading",
+      "sourceDigest": "65a407af24da2a44434c1dd6d98eb06537db1c4f683638f318f82041d9378730",
+      "document": "studio-deposit",
+      "credit": "Reading Room Letter by Mira Wen",
+      "channels": [
+        "proof",
+        "gallery",
+        "public"
+      ],
+      "uses": [
+        "embed"
+      ],
+      "from": "2026-01-01",
+      "until": "2026-12-31"
+    },
+    {
+      "id": "colophon-2026",
+      "material": "colophon",
+      "sourceDigest": "7c3118c96f75f5b9efc60ee8d19d0a87d8fbee5b495d4b4e2ddb5c079e3212a2",
+      "document": "studio-deposit",
+      "credit": "Studio Colophon by Theo Lin",
+      "channels": [
+        "proof",
+        "gallery",
+        "public"
+      ],
+      "uses": [
+        "embed"
+      ],
+      "from": "2026-01-01",
+      "until": "2026-12-31"
+    },
+    {
+      "id": "dunes-2026",
+      "material": "dunes",
+      "sourceDigest": "a48d0f03abaac0c79fdb9ea76fc66aeef924c7c949f102498714ac5a148ffd5a",
+      "document": "field-plates",
+      "credit": "Dune Rhythms by Jun Rao",
+      "channels": [
+        "proof",
+        "gallery",
+        "public"
+      ],
+      "uses": [
+        "copy"
+      ],
+      "from": "2026-01-01",
+      "until": "2026-12-31"
+    },
+    {
+      "id": "moon-plate-2026",
+      "material": "moon-plate",
+      "sourceDigest": "7bbc62a3ea41d9e542efeb35cdf8348f2b6d6a4d9c5f69235135f065362c85b7",
+      "document": "field-plates",
+      "credit": "Moon over the Field by Jun Rao",
+      "channels": [
+        "proof",
+        "gallery"
+      ],
+      "uses": [
+        "copy"
+      ],
+      "from": "2026-01-01",
+      "until": "2026-12-31"
+    },
+    {
+      "id": "night-text-2026",
+      "material": "night-text",
+      "sourceDigest": "7ddb9318cc8d88354b1847ddcdaf7dcf385395ef6cb7ead3f5ab34e8f3b0cd76",
+      "document": "night-letter",
+      "credit": "Night Notes Text by Lian Ko",
+      "channels": [
+        "proof",
+        "gallery"
+      ],
+      "uses": [
+        "embed"
+      ],
+      "from": "2026-01-01",
+      "until": "2026-12-31"
+    }
+  ]
+}

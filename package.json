@@ -1,0 +1,15 @@
+{
+  "name": "bundle-rights",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "build": "node desk/cli.mjs build",
+    "start": "node desk/cli.mjs serve",
+    "test": "node --test tests/native.test.mjs",
+    "test:browser": "node tests/browser.mjs"
+  }
+}

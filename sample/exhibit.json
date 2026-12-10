@@ -1,0 +1,71 @@
+{
+  "title": "Paper Observatory",
+  "entries": [
+    {
+      "id": "courtyard",
+      "title": "Courtyard exhibition",
+      "card": "courtyard"
+    },
+    {
+      "id": "reading-room",
+      "title": "Reading room",
+      "card": "reading-room"
+    }
+  ],
+  "cards": [
+    {
+      "id": "courtyard",
+      "title": "A Walk through the Courtyard",
+      "paragraphs": [
+        "welcome"
+      ],
+      "plates": [
+        "dunes"
+      ],
+      "inline": [
+        "reading-strip"
+      ],
+      "details": [
+        "night-notes"
+      ]
+    },
+    {
+      "id": "reading-room",
+      "title": "Notes for a Slow Visit",
+      "paragraphs": [
+        "reading"
+      ],
+      "plates": [
+        "dunes"
+      ],
+      "inline": [
+        "reading-strip"
+      ],
+      "details": []
+    },
+    {
+      "id": "reading-strip",
+      "title": "From the Studio",
+      "paragraphs": [
+        "colophon"
+      ],
+      "plates": [],
+      "inline": [],
+      "details": []
+    },
+    {
+      "id": "night-notes",
+      "title": "Night Notes",
+      "paragraphs": [
+        "night-text"
+      ],
+      "plates": [
+        "moon-plate"
+      ],
+      "inline": [
+        "reading-strip"
+      ],
+      "details": []
+    }
+  ]
+}

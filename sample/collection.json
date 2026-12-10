@@ -1,0 +1,12 @@
+{
+  "title": "Paper Observatory",
+  "packages": [
+    "packs/studio",
+    "packs/field"
+  ],
+  "selection": {
+    "entry": "courtyard",
+    "channel": "proof",
+    "date": "2026-12-08"
+  }
+}

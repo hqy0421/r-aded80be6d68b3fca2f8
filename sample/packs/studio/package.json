@@ -1,0 +1,28 @@
+{
+  "id": "studio-literature",
+  "title": "Studio Literature",
+  "edition": "Winter folio 1",
+  "materials": [
+    {
+      "id": "welcome",
+      "title": "Entrance Letter",
+      "creator": "Mira Wen",
+      "type": "prose",
+      "file": "welcome.txt"
+    },
+    {
+      "id": "reading",
+      "title": "Reading Room Letter",
+      "creator": "Mira Wen",
+      "type": "prose",
+      "file": "reading.txt"
+    },
+    {
+      "id": "colophon",
+      "title": "Studio Colophon",
+      "creator": "Theo Lin",
+      "type": "caption",
+      "file": "colophon.txt"
+    }
+  ]
+}

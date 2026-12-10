@@ -1,0 +1,28 @@
+{
+  "id": "field-studies",
+  "title": "Field Studies",
+  "edition": "Colour proofs 2",
+  "materials": [
+    {
+      "id": "dunes",
+      "title": "Dune Rhythms",
+      "creator": "Jun Rao",
+      "type": "illustration",
+      "file": "dunes.svg"
+    },
+    {
+      "id": "night-text",
+      "title": "Night Notes Text",
+      "creator": "Lian Ko",
+      "type": "prose",
+      "file": "night.txt"
+    },
+    {
+      "id": "moon-plate",
+      "title": "Moon over the Field",
+      "creator": "Jun Rao",
+      "type": "illustration",
+      "file": "moon.svg"
+    }
+  ]
+}
